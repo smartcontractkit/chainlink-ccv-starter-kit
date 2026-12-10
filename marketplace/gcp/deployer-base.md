@@ -22,22 +22,21 @@ on top of the old one.
 
 ## Current pin
 
-As of 2026‑11‑02:
+As of 2026-12-10:
 
 | | |
 | --- | --- |
 | Image | `us-docker.pkg.dev/chainlink-labs-ltd-public/google-marketplace-chainlink-ccv/deployer-base` |
-| Digest pinned in CI | `sha256:76810d5b97a83c8e0516904520b0d4119a746c9d49713dd0a42c56d1169c4fc3` |
-| Tags pointing at it | `latest`, `20261102` |
-| Built | `2026-11-02T16:19:04Z` |
+| Digest pinned in CI | `sha256:e6518e803116c91c5a76f1888d7bd59e5e33dc6684b5a5c537d35504973e3354` |
+| Tags pointing at it | `latest`, `20261210` |
+| Built | `2026-12-10T19:45:29Z` |
+| Source release | [`13.0.20`](https://github.com/GoogleCloudPlatform/marketplace-k8s-app-tools/releases/tag/13.0.20) |
 | Platform | `linux/amd64` only |
 | Base OS | Ubuntu 22.04 |
-| `/version` | `20261102` (from the `VERSION` build arg) |
+| `/version` | `20261210` (from the `VERSION` build arg) |
 
-Tags are mutable (the repository has no immutable-tag policy). Pushing `20261102` again silently replaces
-the digest the workflow points at. That is why the build workflow refuses to overwrite an existing build
-tag; use a new tag for every rebuild. It does re-point the `latest` convenience tag on each run, but CI
-never consumes that tag — it pins the digest.
+Artifact Registry tags are mutable. The build workflow refuses to overwrite an existing versioned tag
+and moves `latest` on each successful run. The release workflow pins the image digest.
 
 ## Runbook: updating the base
 
@@ -114,9 +113,7 @@ release pick it up.
 - **Package updates.** Running the build ourselves lets `apt-get upgrade` pick up new packages on our
   schedule rather than Google's.
 
-Note that `marketplace/gcp/Dockerfile:1` still defaults to a floating
-`gcr.io/cloud-marketplace-tools/k8s/deployer_helm:latest`. A local `docker build` without the build arg
-therefore uses neither the mirror nor a pinned digest.
+The Dockerfile default and release workflow both pin the mirrored image by digest.
 
 ## Publishing the updated deployer
 
